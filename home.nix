@@ -1,4 +1,4 @@
-{ config, pkgs, user, ... }:
+{ config, pkgs, user, herdr, ... }:
 
 let
   dotfiles = "${config.home.homeDirectory}/.dotfiles";
@@ -6,7 +6,7 @@ in
 
 {
   home.username = user;
-  home.homeDirectory = "/Users/${user}";
+  home.homeDirectory = "/home/${user}";
   home.stateVersion = "24.11";
   home.packages = with pkgs; [
     # cli i use constantly
@@ -18,6 +18,15 @@ in
     neovim
     # the font everything renders in
     nerd-fonts.hack
+    # shell and terminal
+    zsh
+    wezterm
+    # agents
+    claude-code
+    codex
+  ] ++ [
+    # herdr ships its own flake, not a nixpkgs package
+    herdr.packages.${pkgs.system}.default
   ];
   fonts.fontconfig.enable = true;
   home.sessionVariables.EDITOR = "nvim";
