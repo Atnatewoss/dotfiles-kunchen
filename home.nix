@@ -20,7 +20,6 @@ in
     nerd-fonts.hack
     # shell and terminal
     zsh
-    wezterm
     # agents
     claude-code
     codex
