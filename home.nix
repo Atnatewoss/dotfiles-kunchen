@@ -72,6 +72,11 @@ in
   home.file.".claude/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
 
+  # Also expose the Hack Nerd Fonts in the standard XDG location so every
+  # font picker and GUI tool finds them, not just fontconfig drop-ins.
+  home.file.".local/share/fonts/NerdFonts".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.profileDirectory}/share/fonts/truetype/NerdFonts/Hack";
+
   home.file.".claude/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
   home.file.".codex/AGENTS.md".source =
