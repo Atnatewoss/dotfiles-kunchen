@@ -1,4 +1,4 @@
-{ config, pkgs, user, ... }:
+{ config, pkgs, user, herdr, ... }:
 
 let
   dotfiles = "${config.home.homeDirectory}/.dotfiles";
@@ -6,7 +6,7 @@ in
 
 {
   home.username = user;
-  home.homeDirectory = "/Users/${user}";
+  home.homeDirectory = "/home/${user}";
   home.stateVersion = "24.11";
   home.packages = with pkgs; [
     # cli i use constantly
@@ -18,6 +18,14 @@ in
     neovim
     # the font everything renders in
     nerd-fonts.hack
+    # shell and terminal
+    zsh
+    # agents
+    claude-code
+    codex
+  ] ++ [
+    # herdr ships its own flake, not a nixpkgs package
+    herdr.packages.${pkgs.system}.default
   ];
   fonts.fontconfig.enable = true;
   home.sessionVariables.EDITOR = "nvim";
@@ -62,6 +70,11 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr";
   home.file.".claude/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
+
+  # Also expose the Hack Nerd Fonts in the standard XDG location so every
+  # font picker and GUI tool finds them, not just fontconfig drop-ins.
+  home.file.".local/share/fonts/NerdFonts".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.profileDirectory}/share/fonts/truetype/NerdFonts/Hack";
 
   home.file.".claude/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
